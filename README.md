@@ -1,3 +1,2 @@
 # adventofcode
-Solutions for adventofcode.com programming puzzles containing incredibly hacked-together code.
-These were created in a hurry, and little attention was made to optimize and refactor them.
+Solutions for adventofcode.com programming puzzles. They are only optimized for my ability to complete the puzzle and get to bed at a reasonable time.
