@@ -1,0 +1,56 @@
+example_input = """
+Game 1: 3 blue, 4 red; 1 red, 2 green, 6 blue; 2 green
+Game 2: 1 blue, 2 green; 3 green, 4 blue, 1 red; 1 green, 1 blue
+Game 3: 8 green, 6 blue, 20 red; 5 blue, 4 red, 13 green; 5 green, 1 red
+Game 4: 1 green, 3 red, 6 blue; 3 green, 6 red; 3 green, 15 blue, 14 red
+Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green
+""".strip()
+
+def parse_game(line):
+    print('parsing game', line)
+
+    possible = False
+    game, sets = line.split(':')
+    game_id = int(game[5:])
+
+    for set in sets.split(';'):
+        # set totals
+        total = {
+            'green': 0,
+            'red': 0,
+            'blue': 0,
+        }
+        for n in set.split(','):
+            #print('n', n)
+            num, color = n.strip().split(' ')
+            num = int(num)
+
+            if color in total:
+                total[color] += num
+            else:
+                total[color] = 0
+
+        possible = False
+        if total['red'] <= 12 and total['green'] <= 13 and total['blue'] <= 14:
+            possible = True
+        
+        if not possible:
+            break
+    
+    print('game', game_id, 'is possible?', possible, 'totals:', total)
+    return game_id, possible
+
+def solve(input):
+    sum = 0
+    for game in input.splitlines():
+        game_id, possible = parse_game(game)
+        if possible:
+            sum += game_id
+    print('answer', sum)
+    return sum
+
+assert solve(example_input) == 8
+
+with open('input.txt', 'rt') as f:
+    text = f.read()
+    solve(text)
