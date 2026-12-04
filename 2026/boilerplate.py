@@ -19,6 +19,7 @@ solution = solve(REAL_INPUT)
 print("answer:", solution)
 
 # assert solution != wronganswer
+# assert solution == answer
 
 # part 2
 
@@ -37,3 +38,4 @@ print("answer:", solution)
 # print("answer part2:", solution_part2)
 
 # assert solution_part2 != wronganswer
+# assert solution_part2 == answer
